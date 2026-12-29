@@ -22,6 +22,11 @@ app.include_router(submissions.router,prefix='/api')
 app.include_router(progress.router,prefix='/api')
 app.include_router(resumes.router,prefix='/api')
 app.include_router(companies.router,prefix='/api')
+
+@app.get('/')
+def home():
+    return {'message': 'PrepLab API is running'}
+
 @app.get('/api/health')
 def health(): return {'status':'ok'}
 
