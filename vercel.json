@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm install --prefix infosys-prep-portal/frontend",
+  "buildCommand": "npm run build --prefix infosys-prep-portal/frontend",
+  "outputDirectory": "infosys-prep-portal/frontend/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/uploads/(.*)", "destination": "/api/index.py" }
+  ]
+}
