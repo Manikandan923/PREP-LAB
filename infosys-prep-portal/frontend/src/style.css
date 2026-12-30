@@ -1176,8 +1176,11 @@ main pre {
 
 @media (max-width: 480px) {
   header.site-header {
-    gap: 4px;
-    padding-inline: 8px;
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding: 6px 12px 8px;
   }
 
   header.site-header .site-brand,
@@ -1196,21 +1199,29 @@ main pre {
   }
 
   header.site-header .site-nav {
-    min-width: 0;
-    flex: 1 1 auto;
-    justify-content: flex-end;
-    gap: 0;
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  header.site-header .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   header.site-header .site-nav a {
-    padding: 6px 4px;
-    font-size: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
   header.site-header .sign-out {
-    padding: 7px 6px;
-    font-size: 10px;
+    margin-left: auto;
+    padding: 8px 10px;
+    font-size: 11px;
     white-space: nowrap;
   }
 
