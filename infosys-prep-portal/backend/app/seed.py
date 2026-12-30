@@ -382,8 +382,9 @@ def main() -> None:
     args = parser.parse_args()
     bank = json.loads(args.bank.read_text(encoding='utf-8'))
     validate_bank(bank, strict_counts=not args.allow_incomplete)
-    if engine.dialect.name == 'sqlite':
+    if engine.dialect.name in {'sqlite', 'postgresql'}:
         Base.metadata.create_all(bind=engine)
+    if engine.dialect.name == 'sqlite':
         ensure_advanced_problem_difficulty_sqlite()
     with SessionLocal() as db, db.begin():
         counts = seed_bank(db, bank)
